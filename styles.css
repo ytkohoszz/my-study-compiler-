@@ -1,4 +1,4 @@
-﻿/* C:\Users\user\dev\my-study-compiler\styles.css */
+/* C:\Users\user\dev\my-study-compiler\styles.css */
 /* ============================================================
    Конструктор учебных проектов
    Дерево | Граф | Интерактивные схемы и аннотации
@@ -382,11 +382,29 @@ button.my-sc-icon-btn.is-primary:hover {
   display: none !important;
 }
 
+.my-sc-search-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--my-sc-s2);
+}
+
 .my-sc-search-input {
+  flex: 1 1 0%;
   width: 100%;
   min-width: 0;
   min-height: var(--my-sc-hit);
   font-size: var(--my-sc-fs);
+}
+
+.my-sc-tree-type-select {
+  flex: 0 1 170px;
+  min-width: 120px;
+  max-width: 44%;
+  height: var(--my-sc-hit) !important;
+  min-height: var(--my-sc-hit) !important;
+  font-size: var(--my-sc-fs-xs) !important;
+  font-weight: var(--font-semi-medium, 500);
 }
 
 .my-sc-filter-chip {
@@ -614,8 +632,16 @@ button.my-sc-icon-btn.is-primary:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--my-sc-s2);
   padding-top: var(--my-sc-s1);
+}
+
+.my-sc-form-actions-right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--my-sc-s2);
+  margin-left: auto;
 }
 
 /* ---------- Дерево материалов ---------- */
@@ -988,10 +1014,19 @@ button.my-sc-row-more:hover {
 }
 
 .my-sc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--my-sc-s2);
   padding: var(--my-sc-s4);
   text-align: center;
   color: var(--text-muted);
   font-size: var(--my-sc-fs-sm);
+}
+
+.my-sc-empty-cta {
+  margin-top: 2px;
 }
 
 /* ---------- Граф проекта ---------- */
@@ -1378,13 +1413,16 @@ button.my-sc-graph-ctrl.my-sc-graph-ctrl-reset.has-custom-positions {
   gap: var(--my-sc-s2);
 }
 
-/* Скрываем лишний блок пустого состояния («У этой заметки пока нет открытых холстов» + «+ Добавить холст») */
+/* Скрываем устаревшие заглушки v1, но НЕ скрываем активный .my-sc-schema-empty-state при отсутствии холстов */
 .my-sc-schema-empty,
-.my-sc-schema-empty-state,
 .my-sc-schema-empty-box,
 .my-sc-schema-placeholder,
 .my-sc-schema-no-boards,
 .my-sc-schema-host > :not(.my-sc-schema-header):not(.my-sc-schema-url-bar):not(.my-sc-schema-stage):not(.my-sc-canvas-project-root) {
+  display: none !important;
+}
+
+.my-sc-schema-empty-state.is-hidden {
   display: none !important;
 }
 
@@ -2000,7 +2038,7 @@ button.my-sc-zoom-pct-btn:hover {
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px) !important;
   }
 
-  .my-sc-top-row {
+  .modal.my-sc-modal-container .my-sc-top-row {
     padding-right: 48px;
   }
 
