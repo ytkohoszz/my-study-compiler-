@@ -288,6 +288,19 @@ button.my-sc-icon-btn.is-primary:hover {
   filter: brightness(1.06);
 }
 
+button.my-sc-icon-btn.has-badge {
+  width: auto !important;
+  padding: 0 9px !important;
+  gap: 5px;
+}
+
+.my-sc-focus-badge {
+  font-size: 0.74rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .my-sc-empty-group-box {
   padding: var(--my-sc-s3);
   border: none;
