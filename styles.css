@@ -3378,3 +3378,547 @@ body.is-mobile .my-sc-workspace-root .my-sc-canvas-link-input {
 		animation: none !important;
 	}
 }
+
+/* ============================================================
+   Themed UI Override (visual-only)
+   ============================================================ */
+
+/* 1. Root tokens & workspace backdrop */
+.workspace-leaf-content[data-type="my-study-compiler-workspace"],
+.my-sc-workspace-root.my-sc-modal,
+.modal.my-sc-small-dialog {
+  color-scheme: dark;
+  --background-primary: #14181c;
+  --background-primary-alt: #101418;
+  --background-secondary: #1a2027;
+  --background-secondary-alt: #20272e;
+  --modal-background: #1a2027;
+  --modal-small-background: rgba(20, 24, 28, 0.94);
+  --background-modifier-border: rgba(153, 170, 187, 0.18);
+  --background-modifier-hover: rgba(216, 224, 232, 0.08);
+  --background-modifier-active-hover: rgba(0, 224, 84, 0.14);
+  --interactive-normal: #2c3440;
+  --interactive-hover: #384350;
+  --interactive-accent: #00e054;
+  --text-normal: #d8e0e8;
+  --text-muted: #99aabb;
+  --text-faint: #667788;
+  --icon-color: #99aabb;
+  --control-icon-color: #99aabb;
+  --control-icon-background: rgba(216, 224, 232, 0.09);
+  --tab-sidebar-container-bg: #101418;
+  --tab-sidebar-bg: #2c3440;
+  --menu-border-color: rgba(68, 85, 102, 0.45);
+  --color-base-100: #ffffff;
+  --text-on-accent: #ffffff;
+  --text-accent: #00e054;
+  --color-accent-1: #00e054;
+  --color-accent-3: rgba(0, 224, 84, 0.48);
+  --color-accent-4: rgba(0, 224, 84, 0.14);
+  --color-green: #00e054;
+  --color-orange: #ff8000;
+  --color-yellow: #ff8000;
+  --color-blue: #40bcf4;
+  --color-cyan: #40bcf4;
+  --color-purple: #7ea6e0;
+  --color-red: #f25555;
+  --text-error: #f25555;
+  --trans-faint-05: rgba(216, 224, 232, 0.04);
+  --trans-faint-15: rgba(216, 224, 232, 0.11);
+  --trans-faint-20: rgba(153, 170, 187, 0.18);
+  --trans-faint-25: rgba(153, 170, 187, 0.24);
+  --trans-faint-30: rgba(153, 170, 187, 0.3);
+  --my-sc-rail: rgba(68, 85, 102, 0.48);
+  --glass-base-l: none;
+  --glass-base-m: none;
+  --glass-base-s: none;
+  --glass-base: none;
+  --shadow-setting-items: none;
+  --shadow-input: none;
+  --shadow-input-active: none;
+  --shadow-tab: none;
+  --corner-smoothing: 0%;
+  color: var(--text-normal);
+}
+
+.workspace-leaf-content[data-type="my-study-compiler-workspace"],
+.workspace-leaf-content[data-type="my-study-compiler-workspace"] > .view-content.my-sc-view-content {
+  background-color: #14181c !important;
+}
+
+.my-sc-workspace-root.my-sc-modal {
+  background-color: #14181c !important;
+  background-image: linear-gradient(180deg, #1c232a 0%, #171c21 220px, #14181c 480px) !important;
+  background-repeat: no-repeat !important;
+}
+
+.my-sc-workspace-root:fullscreen,
+.my-sc-workspace-root:-webkit-full-screen,
+.my-sc-workspace-root.is-fullscreen,
+.my-sc-workspace-root.is-pseudo-fullscreen {
+  background-color: #14181c !important;
+}
+
+/* 2. Top bar, mode switcher & dialogs */
+.my-sc-project-bar {
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(68, 85, 102, 0.32);
+}
+
+.my-sc-top-divider {
+  background: rgba(68, 85, 102, 0.48);
+}
+
+.my-sc-view-seg {
+  border-radius: 6px;
+  background: #101418;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(68, 85, 102, 0.4);
+}
+
+.my-sc-view-seg::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 10px;
+  margin: 0 3px 0 6px;
+  flex-shrink: 0;
+  background-image:
+    radial-gradient(circle 4px at 4.5px 5px, #ff8000 96%, transparent 100%),
+    radial-gradient(circle 4px at 12px 5px, #00e054 96%, transparent 100%),
+    radial-gradient(circle 4px at 19.5px 5px, #40bcf4 96%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 480px) {
+  .my-sc-view-seg::before {
+    display: none;
+  }
+}
+
+button.my-sc-view-seg-btn {
+  border-radius: 4px !important;
+  color: #99aabb !important;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  font-weight: 600 !important;
+}
+
+button.my-sc-view-seg-btn:hover {
+  color: #ffffff !important;
+  background: rgba(216, 224, 232, 0.06) !important;
+}
+
+button.my-sc-view-seg-btn.is-active {
+  background: #2c3440 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow:
+    inset 0 -2px 0 #00e054,
+    0 1px 4px rgba(0, 0, 0, 0.32) !important;
+}
+
+.modal.my-sc-small-dialog {
+  border-radius: 10px !important;
+  background: #1a2027 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.06),
+    0 0 0 1px rgba(68, 85, 102, 0.45),
+    0 20px 52px rgba(0, 0, 0, 0.55) !important;
+}
+
+.my-sc-dialog-title,
+.my-sc-compiler-title,
+.my-sc-canvas-prop-header h4 {
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+/* 3. Buttons, chips & inputs */
+.my-sc-modal input[type="text"],
+.my-sc-modal input[type="search"],
+.my-sc-modal input[type="date"],
+.my-sc-modal select,
+textarea.my-sc-compiler-preview,
+.my-sc-canvas-link-input {
+  border-radius: 4px !important;
+  background: #101418 !important;
+  color: #d8e0e8 !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(68, 85, 102, 0.42) !important;
+}
+
+.my-sc-modal input[type="text"]:focus,
+.my-sc-modal input[type="search"]:focus,
+.my-sc-modal input[type="date"]:focus,
+.my-sc-modal select:focus,
+textarea.my-sc-compiler-preview:focus,
+.my-sc-canvas-link-input:focus {
+  box-shadow:
+    0 0 0 1px #00e054,
+    0 0 0 3px rgba(0, 224, 84, 0.22) !important;
+}
+
+button.my-sc-icon-btn,
+.my-sc-chip-btn,
+.my-sc-filter-chip,
+button.my-sc-canvas-mgmt-btn,
+button.my-sc-zoom-pct-btn,
+.msc-tree-trigger,
+.my-sc-canvas-slide {
+  border-radius: 4px !important;
+  background: #20272e !important;
+  border: none !important;
+  color: #c5d1dd !important;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.05),
+    0 0 0 1px rgba(68, 85, 102, 0.38) !important;
+}
+
+button.my-sc-icon-btn:hover,
+.my-sc-chip-btn:hover,
+.my-sc-filter-chip:hover,
+button.my-sc-canvas-mgmt-btn:hover,
+button.my-sc-zoom-pct-btn:hover,
+.msc-tree-trigger:hover,
+.msc-tree-trigger[aria-expanded="true"],
+.my-sc-canvas-slide:hover {
+  background: #2c3440 !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.08),
+    0 0 0 1px rgba(153, 170, 187, 0.42) !important;
+}
+
+button.my-sc-icon-btn.is-active,
+.my-sc-filter-chip.is-active,
+.my-sc-chip-btn.is-accent-subtle,
+.my-sc-canvas-slide.is-active {
+  background: rgba(0, 224, 84, 0.14) !important;
+  color: #00e054 !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 224, 84, 0.5) !important;
+}
+
+.my-sc-chip-btn.is-schema-btn {
+  background: rgba(255, 128, 0, 0.14) !important;
+  color: #ff8000 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 128, 0, 0.46) !important;
+}
+
+.my-sc-chip-btn.is-schema-btn:hover {
+  background: rgba(255, 128, 0, 0.22) !important;
+  color: #ff9c33 !important;
+}
+
+.my-sc-modal button.mod-cta,
+.modal.my-sc-small-dialog button.mod-cta,
+button.my-sc-icon-btn.is-primary {
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, #00b61e 0%, #009a18 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(0, 172, 28, 0.34) !important;
+}
+
+.my-sc-modal button.mod-cta:hover,
+.modal.my-sc-small-dialog button.mod-cta:hover,
+button.my-sc-icon-btn.is-primary:hover {
+  background: linear-gradient(180deg, #00c922 0%, #00ac1c 100%) !important;
+  color: #ffffff !important;
+  filter: none;
+}
+
+/* 4. Panels, drawers & tree view */
+.my-sc-add-box,
+.my-sc-compiler-box,
+.my-sc-inline-editor,
+.my-sc-empty-group-box {
+  border-radius: 8px;
+  background: #1a2027;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.05),
+    0 0 0 1px rgba(68, 85, 102, 0.34),
+    0 8px 24px rgba(0, 0, 0, 0.26);
+}
+
+.my-sc-tree-row {
+  border-radius: 6px;
+}
+
+.my-sc-tree-row:hover {
+  background: rgba(44, 52, 64, 0.56);
+}
+
+.my-sc-tree-row.is-kb-active {
+  background: rgba(44, 52, 64, 0.68);
+  box-shadow: inset 0 0 0 1px rgba(0, 224, 84, 0.5);
+}
+
+.my-sc-tree-row.is-match {
+  background: rgba(255, 128, 0, 0.14);
+}
+
+.my-sc-tree-row.is-parent-row .my-sc-node-title {
+  color: #ffffff;
+}
+
+.my-sc-node-title:hover {
+  color: #40bcf4;
+}
+
+.my-sc-children-container {
+  border-left-color: rgba(68, 85, 102, 0.45);
+}
+
+button.my-sc-toggle-btn {
+  border-radius: 4px !important;
+  background: #1a2027 !important;
+  box-shadow: 0 0 0 1px rgba(68, 85, 102, 0.38) !important;
+  color: #99aabb !important;
+}
+
+button.my-sc-toggle-btn:hover {
+  background: #2c3440 !important;
+  color: #ffffff !important;
+}
+
+button.my-sc-toggle-btn.is-open {
+  background: rgba(0, 224, 84, 0.14) !important;
+  color: #00e054 !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 224, 84, 0.48) !important;
+}
+
+button.my-sc-subcount-pill {
+  border-radius: 4px !important;
+  background: #20272e !important;
+  box-shadow: inset 0 0 0 1px rgba(68, 85, 102, 0.36) !important;
+  color: #99aabb !important;
+}
+
+button.my-sc-subcount-pill.is-collapsed {
+  background: rgba(64, 188, 244, 0.14) !important;
+  color: #40bcf4 !important;
+  box-shadow: inset 0 0 0 1px rgba(64, 188, 244, 0.46) !important;
+}
+
+button.my-sc-media-pill {
+  border-radius: 4px !important;
+  color: #ff8000 !important;
+  background: rgba(255, 128, 0, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 128, 0, 0.42) !important;
+}
+
+button.my-sc-type-badge {
+  border-radius: 4px !important;
+}
+
+button.my-sc-row-more {
+  border-radius: 4px !important;
+}
+
+.my-sc-crumb-btn,
+.my-sc-crumb-reset {
+  border-radius: 4px;
+}
+
+.my-sc-crumb-btn.is-current {
+  color: #ffffff;
+}
+
+/* 5. Project Graph */
+.my-sc-graph-wrap {
+  border-radius: 8px;
+  background-color: #14181c;
+  box-shadow: inset 0 0 0 1px rgba(68, 85, 102, 0.36);
+  background-image: radial-gradient(rgba(153, 170, 187, 0.2) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.my-sc-gedge {
+  stroke: #445566;
+}
+
+.my-sc-gedge.is-lit {
+  stroke: #00e054;
+  stroke-width: 2.2;
+}
+
+.my-sc-gnode-body {
+  fill: color-mix(in srgb, var(--node-color, #40bcf4) 12%, #1a2027);
+  stroke: color-mix(in srgb, var(--node-color, #40bcf4) 45%, #445566);
+}
+
+.my-sc-gnode.is-root .my-sc-gnode-body {
+  fill: color-mix(in srgb, var(--node-color, #40bcf4) 20%, #1a2027);
+}
+
+.my-sc-gnode.is-selected .my-sc-gnode-body,
+.my-sc-gnode.is-dragging .my-sc-gnode-body {
+  stroke: #00e054;
+}
+
+.my-sc-gnode-label {
+  fill: #e6edf3;
+}
+
+.my-sc-gnode-dot {
+  fill: #ff8000;
+}
+
+.my-sc-gnode-schema-dot {
+  fill: #40bcf4;
+}
+
+.my-sc-gtoggle-pill {
+  fill: #1a2027;
+  stroke: #445566;
+}
+
+.my-sc-gtoggle:hover .my-sc-gtoggle-pill,
+.my-sc-gtoggle.is-collapsed .my-sc-gtoggle-pill {
+  stroke: #00e054;
+  fill: #20272e;
+}
+
+.my-sc-gtoggle.is-collapsed .my-sc-gtoggle-label {
+  fill: #00e054;
+}
+
+button.my-sc-graph-ctrl {
+  border-radius: 4px !important;
+  background: rgba(26, 32, 39, 0.94) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.06),
+    0 0 0 1px rgba(68, 85, 102, 0.44),
+    0 6px 16px rgba(0, 0, 0, 0.34) !important;
+  color: #c5d1dd !important;
+}
+
+button.my-sc-graph-ctrl:hover {
+  background: #2c3440 !important;
+  color: #ffffff !important;
+}
+
+button.my-sc-graph-ctrl.my-sc-graph-ctrl-reset.has-custom-positions {
+  color: #00e054 !important;
+  background: rgba(0, 224, 84, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 224, 84, 0.48) !important;
+}
+
+.my-sc-graph-info {
+  border-radius: 8px;
+  background: rgba(20, 24, 28, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.06),
+    0 0 0 1px rgba(0, 224, 84, 0.42),
+    0 10px 26px rgba(0, 0, 0, 0.42);
+}
+
+.my-sc-graph-info-title {
+  color: #ffffff;
+}
+
+.my-sc-graph-info-icon {
+  border-radius: 4px;
+  background: #20272e;
+  box-shadow: 0 0 0 1px rgba(68, 85, 102, 0.4);
+}
+
+/* 6. Integrated Schema & Canvas Editor */
+.my-sc-schema-header,
+.my-sc-schema-url-bar,
+.my-sc-workspace-root .my-sc-canvas-project-header {
+  border-radius: 8px;
+  border: none;
+  background: #1a2027;
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.05),
+    0 0 0 1px rgba(68, 85, 102, 0.36);
+}
+
+.my-sc-canvas-project-stage {
+  border-radius: 8px;
+  background: #14181c;
+  box-shadow: 0 0 0 1px rgba(68, 85, 102, 0.38);
+}
+
+.my-sc-canvas-editor,
+.my-sc-canvas-wrap {
+  background-color: #14181c;
+}
+
+.my-sc-canvas-toolbar,
+.my-sc-canvas-controls-left,
+.my-sc-canvas-controls-right,
+.my-sc-canvas-properties,
+.my-sc-canvas-selection-bar,
+.my-sc-canvas-menu-panel,
+.my-sc-canvas-board-menu,
+.msc-tree-popover,
+.my-sc-focus-floating-bar {
+  border-radius: 8px;
+  background: rgba(20, 24, 28, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(221, 238, 255, 0.07),
+    0 0 0 1px rgba(68, 85, 102, 0.44),
+    0 12px 30px rgba(0, 0, 0, 0.44);
+}
+
+.my-sc-canvas-tool,
+.my-sc-canvas-control,
+.my-sc-canvas-lock,
+.my-sc-canvas-pen-mode,
+.my-sc-canvas-menu-trigger,
+.my-sc-canvas-selection-bar button.my-sc-canvas-sel-btn,
+.my-sc-canvas-properties button.my-sc-canvas-prop-icon-btn,
+.my-sc-canvas-properties button.my-sc-canvas-seg-btn {
+  border-radius: 4px;
+}
+
+.my-sc-canvas-tool:hover,
+.my-sc-canvas-control:hover,
+.my-sc-canvas-lock:hover,
+.my-sc-canvas-pen-mode:hover,
+.my-sc-canvas-menu-trigger:hover,
+.my-sc-canvas-selection-bar button.my-sc-canvas-sel-btn:hover:not(:disabled),
+.my-sc-canvas-properties button.my-sc-canvas-prop-icon-btn:hover:not(:disabled),
+.my-sc-canvas-properties button.my-sc-canvas-seg-btn:hover {
+  background: #2c3440;
+  color: #ffffff;
+}
+
+.my-sc-canvas-tool.is-active,
+.my-sc-canvas-control.is-active,
+.my-sc-canvas-lock.is-active,
+.my-sc-canvas-pen-mode.is-active,
+.my-sc-canvas-selection-bar button.my-sc-canvas-sel-btn.is-active,
+.my-sc-canvas-properties button.my-sc-canvas-prop-icon-btn.is-active,
+.my-sc-canvas-properties button.my-sc-canvas-seg-btn.is-active {
+  background: rgba(0, 224, 84, 0.16);
+  color: #00e054;
+  box-shadow: inset 0 0 0 1px rgba(0, 224, 84, 0.52);
+}
+
+.my-sc-canvas-seg-group {
+  border-radius: 6px;
+  background: #101418;
+  box-shadow: inset 0 0 0 1px rgba(68, 85, 102, 0.4);
+}
+
+.my-sc-canvas-property-actions {
+  border-bottom-color: rgba(68, 85, 102, 0.36);
+}
+
+.my-sc-canvas-menu-item:hover,
+.my-sc-canvas-menu-toggle:hover,
+.my-sc-canvas-board-menu-item:hover:not(:disabled) {
+  background: rgba(44, 52, 64, 0.68);
+  color: #ffffff;
+}
